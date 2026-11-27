@@ -55,5 +55,5 @@ dkms.conf
 *.dwo
 
 
-# personal gitignored files
-*.csv
+# personal gitignored files *.csv
+
