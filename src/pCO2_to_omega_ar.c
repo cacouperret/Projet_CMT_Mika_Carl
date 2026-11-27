@@ -5,7 +5,7 @@
  */
 
 #include <math.h>
-#include "pco2_to_omega_ar.h"
+#include "pCO2_to_omega_ar.h"
 
 carb_params carb_default_params(void)
 {
