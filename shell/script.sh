@@ -1,59 +1,43 @@
 #!/bin/bash
-# Pipeline : code_SSP.m -> main.c -> s_omega_to_G.c -> projections_advenced.m
+# Pipeline : code_SSP.m -> main.c -> s_omega_to_G.c -> projections_advanced.m
 # Usage : chmod +x script.sh && ./script.sh
-
-set -e                      # stoppe le script a la premiere erreur
+set -e
 set -o pipefail
 
-# ---------- configuration ----------
-# (un alias ne marche pas dans un script, on utilise une variable)
 MATLAB=/usr/local/bin/matlab-2021b
 
-# se placer dans le dossier du script (ou se trouvent les .m, .c et .csv)
-cd "$(dirname "$0")"
-
-# dossier de sortie pour les fichiers intermediaires
-OUT=out
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+OUT="$ROOT/out"            # all intermediate files end up here
 mkdir -p "$OUT"
 
-# ---------- verification des fichiers ----------
-FICHIERS=(
-    SSP1-1.9_2015-2100.csv
-    SSP2-4.5_2015-2100.csv
-    SSP3-7.0_2015-2100.csv
-    SSP4-3.4_2015-2100.csv
-    SSP5-8.5_2015-2100.csv
-    code_SSP.m
-    main.c
-    s_omega_to_G.c
-    projections_advenced.m
-)
-for f in "${FICHIERS[@]}"; do
-    if [ ! -f "$f" ]; then
-        echo "ERREUR : fichier introuvable : $f" >&2
-        exit 1
-    fi
+# ---------- check files ----------
+for f in data/SSP1-1.9_2015-2100.csv data/SSP2-4.5_2015-2100.csv \
+         data/SSP3-7.0_2015-2100.csv data/SSP4-3.4_2015-2100.csv \
+         data/SSP5-8.5_2015-2100.csv read_data/code_SSP.m \
+         read_data/projections_advanced.m src/main.c \
+         src/s_omega_to_G.c src/pCO2_to_omega_ar.c src/pCO2_to_omega_ar.h; do
+    [ -f "$ROOT/$f" ] || { echo "ERREUR : fichier introuvable : $f" >&2; exit 1; }
 done
 
 # ---------- compilation ----------
 echo "[0/4] Compilation des programmes C..."
-gcc -Wall -O2 -o main main.c -lm
-gcc -Wall -O2 -o s_omega_to_G s_omega_to_G.c -lm
+gcc -Wall -O2 -o "$OUT/main" "$ROOT/src/main.c" "$ROOT/src/pCO2_to_omega_ar.c" -lm
+gcc -Wall -O2 -o "$OUT/s_omega_to_G" "$ROOT/src/s_omega_to_G.c"
 
-# ---------- etape 1 : MATLAB code_SSP ----------
-echo "[1/4] MATLAB : code_SSP (5 datasets SSP)..."
-"$MATLAB" -batch "addpath(genpath('.')); code_SSP" > "$OUT/res_code_SSP.txt"
+# the programs read/write CSV files in the current folder -> work in $OUT
+cp "$ROOT"/data/SSP*.csv "$OUT"/
+cd "$OUT"
 
-# ---------- etape 2 : main.c ----------
-echo "[2/4] C : main..."
-./main < "$OUT/res_code_SSP.txt" > "$OUT/res_main.txt"
+echo "[1/4] MATLAB : code_SSP -> pCO2s.csv"
+"$MATLAB" -batch "addpath('$ROOT/read_data'); code_SSP"
 
-# ---------- etape 3 : s_omega_to_G.c ----------
-echo "[3/4] C : s_omega_to_G..."
-./s_omega_to_G < "$OUT/res_main.txt" > "$OUT/res_s_omega_to_G.txt"
+echo "[2/4] C : main (pCO2s.csv -> omegas.csv)"
+./main
 
-# ---------- etape 4 : MATLAB projections_advenced ----------
-echo "[4/4] MATLAB : projections_advenced..."
-"$MATLAB" -batch "addpath(genpath('.')); projections_advenced('$OUT/res_s_omega_to_G.txt')"
+echo "[3/4] C : s_omega_to_G (omegas.csv -> Gs.csv)"
+./s_omega_to_G
+
+echo "[4/4] MATLAB : projections_advanced (Gs.csv -> graphe)"
+"$MATLAB" -r "addpath('$ROOT/read_data'); projections_advanced"
 
 echo "Termine. Fichiers intermediaires dans : $OUT/"

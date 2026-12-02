@@ -1,6 +1,5 @@
 %% Lecture de Gs.csv : colonne 1 = annees, colonnes 2-6 = G pour SSP1 a SSP5
-dossier = '~/Desktop/myfiles/CMT/Project/Projet_CMT_Mika_Carl/src_copy';
-Gs = readmatrix(fullfile(dossier, 'Gs.csv'));
+Gs = readmatrix('Gs.csv');
 
 annees = Gs(:,1);
 G      = Gs(:,2:6);                 % 36x5, une colonne par scenario
