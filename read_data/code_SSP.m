@@ -10,6 +10,8 @@ noms   = {'SSP1', 'SSP2', 'SSP3', 'SSP4', 'SSP5'};
 annee_debut = 2015;
 annee_fin   = 2050;
 
+resultats = cell(1, numel(noms));   % cell de 5 colonnes
+
 for k = 1:numel(noms)
     try
         liste = dir(motifs{k});
@@ -26,7 +28,7 @@ for k = 1:numel(noms)
         masque = annee >= annee_debut & annee <= annee_fin;
         S = table(annee(masque), pco2(masque), 'VariableNames', {'Year', 'pCO2_ppm'});
 
-        assignin('base', noms{k}, S);
+        resultats{k} = S;           % stocke dans la colonne k
         fprintf('OK  %s  <-  %s  (%d lignes)\n', noms{k}, liste(1).name, height(S));
     catch ME
         fprintf(2, 'ECHEC  %s : %s\n', noms{k}, ME.message);
