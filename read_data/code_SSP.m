@@ -1,3 +1,16 @@
+<<<<<<< HEAD
+=======
+
+motifs = {
+    'SSP1-1.9_2015-2100.csv'
+    'SSP2-4.5_2015-2100.csv'
+    'SSP3-7.0_2015-2100.csv'
+    'SSP4-3.4_2015-2100.csv'
+    'SSP5-8.5_2015-2100.csv'
+    };
+noms   = {'SSP1', 'SSP2', 'SSP3', 'SSP4', 'SSP5'};
+annee_debut = 2015;
+>>>>>>> 59f8485cba413d415e993e53a1b07016b3fa9574
 annee_fin   = 2050;
 
 %% 1. Read the 5 scenarios (one table per scenario)
