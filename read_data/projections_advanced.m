@@ -1,20 +1,21 @@
-time = 2015:2050;
+%% Lecture de Gs.csv : colonne 1 = annees, colonnes 2-6 = G pour SSP1 a SSP5
+dossier = '~/Desktop/myfiles/CMT/Project/Projet_CMT_Mika_Carl/src_copy';
+Gs = readmatrix(fullfile(dossier, 'Gs.csv'));
 
-for k = 1:numel(projs)
-    T = projs{k};            % accolades { } : on récupère la table
-    G = T{:,2};              % vecteur des valeurs de G
+annees = Gs(:,1);
+G      = Gs(:,2:6);                 % 36x5, une colonne par scenario
+noms   = {'SSP1-1.9', 'SSP2-4.5', 'SSP3-7.0', 'SSP4-3.4', 'SSP5-8.5'};
 
-    figure;                  % une nouvelle fenêtre par graphique
-    plot(time, G)
-    xlabel('Année')
-    ylabel('G')
-    title(sprintf('Projection %d', k))
+%% Graphe : les 5 scenarios superposes
+figure;
+hold on;
+for k = 1:size(G, 2)
+    plot(annees, G(:,k), 'LineWidth', 1.5);
 end
+hold off;
 
-figure; hold on
-for k = 1:numel(projs)
-    plot(time, projs{k}{:,2})
-end
-hold off
-xlabel('Année'); ylabel('G')
-legend(arrayfun(@(k) sprintf('proj%d',k), 1:5, 'UniformOutput', false))
+xlabel('Annee');
+ylabel('Calcification G');
+title('Calcification selon les scenarios SSP');
+legend(noms, 'Location', 'best');
+grid on;
