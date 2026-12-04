@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-#include "pCO2_to_omega_ar.h"
+#include "pCO2_to_omega.h"
 
 #define N  36   /* number max of lines (dates)            */
 #define NS 5    /* number of scenarios SSP1 ... SSP5       */
