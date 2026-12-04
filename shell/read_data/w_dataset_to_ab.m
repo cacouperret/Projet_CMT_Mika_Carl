@@ -15,4 +15,4 @@ y = y(valid);
 mdl = fitlm(x, y, 'RobustOpts', 'bisquare');
 a = mdl.Coefficients{2,1};
 b = mdl.Coefficients{1,1};
-writematrix([a b], 's_ab.csv');
+writematrix([a b], 'w_ab.csv');

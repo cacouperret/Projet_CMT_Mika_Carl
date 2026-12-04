@@ -14,7 +14,7 @@ for f in data/SSP1-1.9_2015-2100.csv data/SSP2-4.5_2015-2100.csv \
          read_data/s_dataset_to_ab.m read_data/sort_SSP.m \
          read_data/projections.m src/main.c \
          src/s_omega_to_G.c src/pCO2_to_omega.c src/pCO2_to_omega.h; do
-    [ -f "$ROOT/$f" ] || { echo "ERROR : missing file : $f" >&2; exit 1; }
+    [ -f "$ROOT/$f" ] || { echo "ERROR : file missing : $f" >&2; exit 1; }
 done
 
 # Compilation
