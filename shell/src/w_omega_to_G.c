@@ -7,8 +7,8 @@
 
 /* Parametres de la loi de calcification G = a*omega + b.
  * ATTENTION : valeurs PAR DEFAUT a remplacer par celles de votre source. */
-#define PARAM_A 17.00
-#define PARAM_B -68.34
+#define PARAM_A 57.75 
+#define PARAM_B -143.31
 
 /* Step 1 : G = a*omega + b */
 double G_from_omega(double a, double b, double omega)
