@@ -31,13 +31,7 @@ double co2_star_from_pco2(double KH, double pCO2_atm)
     return KH * pCO2_atm;
 }
 
-/* Step 2a : [HCO3-] /////----on garde la fonction pcq elle sert a rien dcp-----///// */
-double hco3_from_h(double K1, double co2_star, double H)
-{
-    return K1 * co2_star / H;
-}
-
-/* Step 2b : [CO3^2-] */
+/* Step 2 : [CO3^2-] */
 double co3_from_h(double K1, double K2, double co2_star, double H)
 {
     return K1 * K2 * co2_star / (H * H);
