@@ -1,68 +1,36 @@
 #include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
 #include "pCO2_to_omega.h"
 
-#define N  36   /* number of lines (dates) */
-#define NS 5    /* number of SSP scenarios (SSP1-5) */
+#define TO_READ 6   /* 1 year + 5 SSP scenarios */
 
 int main(void)
 {
     carb_params p = carb_default_params();
-
-    char   dates[N][32];   
-    double pco2 [NS][N];    
-    double co3  [NS][N];    
-    double omega[NS][N];    
-
+    double v[TO_READ];
     char line[512];
-    int i, s, n = 0;
+    int n = 0;
 
-    /* 1. read pCO2s.csv : column 1 = date => columns 2-6 = pCO2 (ppm) */
-    FILE *fin = fopen("pCO2s.csv", "r");
-    if (fin == NULL) {
-        printf("Error: unable to open pCO2s.csv\n");
+    FILE *fin  = fopen("pCO2s.csv", "r");
+    FILE *fout = fopen("omegas.csv", "w");
+    if (fin == NULL || fout == NULL) {
+        printf("Error: unable to open pCO2s.csv or to create omegas.csv\n");
         return 1;
     }
-    while (n < N && fgets(line, sizeof line, fin) != NULL) {
-        double vals[NS];
-        char *tok = strtok(line, ",\r\n");
-        if (tok == NULL) continue;
-        snprintf(dates[n], sizeof dates[n], "%.31s", tok);
 
-        for (s = 0; s < NS; s++) {
-            char *end;
-            tok = strtok(NULL, ",\r\n");
-            if (tok == NULL) break;
-            vals[s] = strtod(tok, &end);
-            if (end == tok) break;               
-        }
-        if (s < NS) continue;                    
+    while (fgets(line, sizeof line, fin) != NULL) {
+        if (sscanf(line, "%lf,%lf,%lf,%lf,%lf,%lf",
+                   &v[0], &v[1], &v[2], &v[3], &v[4], &v[5]) != TO_READ)
+            continue;                                   /* header or incomplete line */
 
-        for (s = 0; s < NS; s++)
-            pco2[s][n] = vals[s] / 1.0e6;        /* ppm -> atm */
+        fprintf(fout, "%g", v[0]);                      /* year */
+        for (int s = 1; s < TO_READ; s++)
+            fprintf(fout, ",%.4f", pco2_to_omega(&p, v[s] / 1.0e6));  /* ppm -> atm */
+        fprintf(fout, "\n");
         n++;
     }
+
     fclose(fin);
-
-    /* 2. Calculate Omega: one scenario (= one column) at time */
-    for (s = 0; s < NS; s++)
-        carb_batch(&p, pco2[s], n, co3[s], omega[s]);
-
-    /* 3. Write omegas.csv: n rows x 6 columns */
-    FILE *fout = fopen("omegas.csv", "w");
-    if (fout == NULL) {
-        printf("Error : unable to create omegas.csv\n");
-        return 1;
-    }
-    for (i = 0; i < n; i++) {
-        fprintf(fout, "%s", dates[i]);
-        for (s = 0; s < NS; s++)
-            fprintf(fout, ",%.4f", omega[s][i]);
-        fprintf(fout, "\n");
-    }
     fclose(fout);
-
-    printf("%d lines x %d columns write in omegas.csv\n", n, NS + 1);
+    printf("%d lines written in omegas.csv\n", n);
     return 0;
 }

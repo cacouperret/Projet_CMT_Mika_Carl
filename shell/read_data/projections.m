@@ -14,7 +14,7 @@ for k = 1:size(G, 2)
 end
 hold off;
 xlabel('Years');
-ylabel('Net calcification rate G [mg/g/month]');
+ylabel('Net calcification rate G [mg CaCO_3 g^{-1} month^{-1}]');
 legend(noms, 'Location', 'southwest');
 grid on;
 

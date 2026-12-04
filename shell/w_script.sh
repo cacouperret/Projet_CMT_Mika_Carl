@@ -14,11 +14,11 @@ for f in data/SSP1-1.9_2015-2100.csv data/SSP2-4.5_2015-2100.csv \
          read_data/w_dataset_to_ab.m read_data/sort_SSP.m \
          read_data/projections.m src/main.c \
          src/w_omega_to_G.c src/pCO2_to_omega.c src/pCO2_to_omega.h; do
-    [ -f "$ROOT/$f" ] || { echo "ERREUR : fichier introuvable : $f" >&2; exit 1; }
+    [ -f "$ROOT/$f" ] || { echo "ERROR : file missing : $f" >&2; exit 1; }
 done
 
 # Compilation
-echo "[0/5] Compilation des programmes C..."
+echo "[0/5] Compilation of C programs"
 gcc -Wall -O2 -o "$OUT/main" "$ROOT/src/main.c" "$ROOT/src/pCO2_to_omega.c" -lm
 gcc -Wall -O2 -o "$OUT/w_omega_to_G" "$ROOT/src/w_omega_to_G.c"
 
@@ -41,5 +41,5 @@ echo "[4/5] C : w_omega_to_G (omegas.csv + w_ab.csv -> Gs.csv)"
 echo "[5/5] MATLAB : projections (Gs.csv -> projections.png)"
 "$MATLAB" -batch "addpath('$ROOT/read_data'); projections"
 
-echo "Termine. Fichiers intermediaires dans : $OUT/"
+echo "Done. Intermediate files in : $OUT/"
 xdg-open "$OUT/projections.png" 2>/dev/null || true
