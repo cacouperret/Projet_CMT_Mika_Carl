@@ -13,10 +13,10 @@ for k = 1:size(G, 2)
     plot(annees, G(:,k), 'LineWidth', 1.5);
 end
 hold off;
-xlabel('Années');
+xlabel('Years');
 ylabel('Net calcification rate G [mg/g/month]');
 legend(noms, 'Location', 'southwest');
 grid on;
 
-%%Graph export as a .png
+%% Export graph as a .png file
 exportgraphics(gcf, 'projections.png', 'Resolution', 300);

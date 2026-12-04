@@ -11,7 +11,7 @@ valid = ~isnan(x) & ~isnan(y);
 x = x(valid);
 y = y(valid);
 
-%% Fit robust linear regression (bisquare) such as G = a*omega + b 
+%% Fit robust linear regression (bisquare) such as G = a * omega + b 
 mdl = fitlm(x, y, 'RobustOpts', 'bisquare');
 a = mdl.Coefficients{2,1};
 b = mdl.Coefficients{1,1};
