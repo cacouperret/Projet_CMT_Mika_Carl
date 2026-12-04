@@ -1,0 +1,9 @@
+
+git config --global user.name "cacouperret"
+git config --global user.email carl.perret@epfl.ch
+
+chmod +x s_script.sh
+./s_script.sh
+
+chmod +x w_script.sh
+./w_script.sh
