@@ -3,25 +3,25 @@
 #include <stdlib.h>
 #include "pCO2_to_omega_ar.h"
 
-#define N  36   /* nombre max de lignes (dates)            */
-#define NS 5    /* nombre de scenarios SSP1 ... SSP5       */
+#define N  36   /* number max of lines (dates)            */
+#define NS 5    /* number of scenarios SSP1 ... SSP5       */
 
 int main(void)
 {
     carb_params p = carb_default_params();
 
-    char   dates[N][32];    /* colonne 1 : dates (texte)               */
-    double pco2 [NS][N];    /* pco2 [s][i] : scenario s, ligne i (atm) */
-    double co3  [NS][N];    /* calcule mais pas ecrit                  */
-    double omega[NS][N];    /* resultat                                */
+    char   dates[N][32];   
+    double pco2 [NS][N];    
+    double co3  [NS][N];    
+    double omega[NS][N];    
 
     char line[512];
     int i, s, n = 0;
 
-    /* 1. Lire pCO2s.csv : colonne 1 = date, colonnes 2-6 = pCO2 (ppm) */
+    /* 1. read pCO2s.csv : column 1 = date => columns 2-6 = pCO2 (ppm) */
     FILE *fin = fopen("pCO2s.csv", "r");
     if (fin == NULL) {
-        printf("Erreur : impossible d'ouvrir pCO2s.csv\n");
+        printf("Error: unable to open pCO2s.csv\n");
         return 1;
     }
     while (n < N && fgets(line, sizeof line, fin) != NULL) {
@@ -35,7 +35,7 @@ int main(void)
             tok = strtok(NULL, ",\r\n");
             if (tok == NULL) break;
             vals[s] = strtod(tok, &end);
-            if (end == tok) break;               /* pas un nombre (en-tete) */
+            if (end == tok) break;               
         }
         if (s < NS) continue;                    /* ligne incomplete ou en-tete : on saute */
 
