@@ -5,7 +5,7 @@
 #define N  36   /* nombre max de lignes (dates)      */
 #define NS 5    /* nombre de scenarios SSP1 ... SSP5 */
 
-/* Step 1 : G = a*omega + b */
+/* G = a*omega + b */
 double G_from_omega(double a, double b, double omega)
 {
     return a * omega + b;
@@ -21,7 +21,7 @@ int main(void)
     char line[512];
     int i, s, n = 0;
 
-    /* 0. Lire a et b depuis s_ab.csv (ecrit par Summervibes_ab_from_dataset.m) */
+    /* 1. Lire a et b depuis s_ab.csv (ecrit par s_dataset_to_sb.m) */
     FILE *fsab = fopen("s_ab.csv", "r");
     if (fsab == NULL) {
         printf("Erreur : impossible d'ouvrir s_ab.csv\n");
@@ -35,7 +35,7 @@ int main(void)
     fclose(fsab);
     printf("Parametres lus : a = %.4f, b = %.4f\n", a, b);
 
-    /* 1. Lire omegas.csv : colonne 1 = date, colonnes 2-6 = Omega_ar */
+    /* 2. Lire omegas.csv : colonne 1 = date, colonnes 2-6 = Omega_ar */
     FILE *fin = fopen("omegas.csv", "r");
     if (fin == NULL) {
         printf("Erreur : impossible d'ouvrir omegas.csv\n");
@@ -62,12 +62,12 @@ int main(void)
     }
     fclose(fin);
 
-    /* 2. Calculer G pour chaque scenario */
+    /* 3. Calculer G pour chaque scenario */
     for (s = 0; s < NS; s++)
         for (i = 0; i < n; i++)
             G[s][i] = G_from_omega(a, b, omega[s][i]);
 
-    /* 3. Ecrire Gs.csv : n lignes x 6 colonnes, sans en-tete */
+    /* 4. Ecrire Gs.csv : n lignes x 6 colonnes, sans en-tete */
     FILE *fout = fopen("Gs.csv", "w");
     if (fout == NULL) {
         printf("Erreur : impossible de creer Gs.csv\n");
