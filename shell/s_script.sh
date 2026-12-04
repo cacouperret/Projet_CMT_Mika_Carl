@@ -41,7 +41,7 @@ echo "[3/5] MATLAB : Summervibes (dataset.csv -> s_ab.csv)"
 echo "[4/5] C : s_omega_to_G (omegas.csv + s_ab.csv -> Gs.csv)"
 ./s_omega_to_G
 
-echo "[5/5] MATLAB : projections_advanced (Gs.csv -> graphe)"
-"$MATLAB" -r "addpath('$ROOT/read_data'); projections_advanced"
+echo "[5/5] MATLAB : projections (Gs.csv -> graphe)"
+"$MATLAB" -r "addpath('$ROOT/read_data'); projections_advanced; waitfor(gcf)"
 
 echo "Termine. Fichiers intermediaires dans : $OUT/"
