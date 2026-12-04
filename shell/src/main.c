@@ -45,7 +45,7 @@ int main(void)
     }
     fclose(fin);
 
-    /* 2. Calculate Omega: one scenario (= one column) at a time */
+    /* 2. Calculate Omega: one scenario (= one column) at time */
     for (s = 0; s < NS; s++)
         carb_batch(&p, pco2[s], n, co3[s], omega[s]);
 
