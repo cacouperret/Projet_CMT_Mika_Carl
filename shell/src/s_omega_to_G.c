@@ -1,86 +1,45 @@
 #include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
 
-#define N  36   /* line number (years)      */
-#define NS 5    /* scenarios number (SSP1 ... SSP5) */
-
-/* Calcification rate formula */
-double G_from_omega(double a, double b, double omega)
-{
-    return a * omega + b;
-}
+#define TO_READ 6   /* 1 years + 5 SSP scenarios */
 
 int main(void)
 {
-    char   dates[N][32];
-    double omega[NS][N];
-    double G    [NS][N];
-    double a, b;
-
+    double a, b, v[TO_READ];
     char line[512];
-    int i, s, n = 0;
+    int n = 0;
 
-    /* 1. Read a and b from .csv file */
-    FILE *fsab = fopen("s_ab.csv", "r");
-    if (fsab == NULL) {
-        printf("Erreur : impossible d'ouvrir s_ab.csv\n");
+    /* 1. Read a and b from .m file */
+    FILE *fab = fopen("s_ab.csv", "r");
+    if (fab == NULL || fscanf(fab, "%lf,%lf", &a, &b) != 2) {
+        printf("Error : s_ab.csv missing\n");
         return 1;
     }
-    if (fscanf(fsab, "%lf,%lf", &a, &b) != 2) {
-        printf("Erreur : s_ab.csv mal forme (attendu : a,b)\n");
-        fclose(fsab);
+    fclose(fab);
+    printf("Parameters read : a = %.4f, b = %.4f\n", a, b);
+
+    /* 2. Read input .csv file */
+    FILE *fin  = fopen("omegas.csv", "r");
+    FILE *fout = fopen("Gs.csv", "w");
+    if (fin == NULL || fout == NULL) {
+        printf("Error : unable to open omegas.csv or to create Gs.csv\n");
         return 1;
     }
-    fclose(fsab);
-    printf("Parametres lus : a = %.4f, b = %.4f\n", a, b);
 
-    /* 2. Lire omegas.csv : colonne 1 = date, colonnes 2-6 = Omega_ar */
-    FILE *fin = fopen("omegas.csv", "r");
-    if (fin == NULL) {
-        printf("Erreur : impossible d'ouvrir omegas.csv\n");
-        return 1;
-    }
-    while (n < N && fgets(line, sizeof line, fin) != NULL) {
-        double vals[NS];
-        char *tok = strtok(line, ",\r\n");
-        if (tok == NULL) continue;
-        snprintf(dates[n], sizeof dates[n], "%.31s", tok);
+    /* Write results in a .csv file with G = a * omega + b */
+    while (fgets(line, sizeof line, fin) != NULL) {
+        if (sscanf(line, "%lf,%lf,%lf,%lf,%lf,%lf",
+                   &v[0], &v[1], &v[2], &v[3], &v[4], &v[5]) != TO_READ)
+            continue;                              /* In order to skip header */
 
-        for (s = 0; s < NS; s++) {
-            char *end;
-            tok = strtok(NULL, ",\r\n");
-            if (tok == NULL) break;
-            vals[s] = strtod(tok, &end);
-            if (end == tok) break;               /* pas un nombre (en-tete) */
-        }
-        if (s < NS) continue;                    /* ligne incomplete ou en-tete : on saute */
-
-        for (s = 0; s < NS; s++)
-            omega[s][n] = vals[s];
+        fprintf(fout, "%g", v[0]);                 /* Column 1 : years */
+        for (int s = 1; s < TO_READ; s++)
+            fprintf(fout, ",%.4f", a * v[s] + b);  /* G for each scenario */
+        fprintf(fout, "\n");
         n++;
     }
+
     fclose(fin);
-
-    /* 3. Calculer G pour chaque scenario */
-    for (s = 0; s < NS; s++)
-        for (i = 0; i < n; i++)
-            G[s][i] = G_from_omega(a, b, omega[s][i]);
-
-    /* 4. Ecrire Gs.csv : n lignes x 6 colonnes, sans en-tete */
-    FILE *fout = fopen("Gs.csv", "w");
-    if (fout == NULL) {
-        printf("Erreur : impossible de creer Gs.csv\n");
-        return 1;
-    }
-    for (i = 0; i < n; i++) {
-        fprintf(fout, "%s", dates[i]);
-        for (s = 0; s < NS; s++)
-            fprintf(fout, ",%.4f", G[s][i]);
-        fprintf(fout, "\n");
-    }
     fclose(fout);
-
-    printf("%d lignes x %d colonnes ecrites dans Gs.csv\n", n, NS + 1);
+    printf("%d lines written in Gs.csv\n", n);
     return 0;
 }

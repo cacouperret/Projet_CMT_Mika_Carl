@@ -1,12 +1,12 @@
-%% Lecture de Gs.csv : colonne 1 = annees, colonnes 2-6 = G pour SSP1 a SSP5
+%% Read Gs.csv : column 1 = years, columns 2-6 = G for SSP1-SSP5
 Gs = readmatrix('Gs.csv');
 
-%% Slicing des vecteurs selon Gs
+%% Vector slicing according to desired Gs
 annees = Gs(:,1);
 G      = Gs(:,2:6);
 noms   = {'SSP1-1.9', 'SSP2-4.5', 'SSP3-7.0', 'SSP4-3.4', 'SSP5-8.5'};
 
-%% Graphe : les 5 scenarios superposes
+%% Graph : superposition of the 5 scenarios
 figure;
 hold on;
 for k = 1:size(G, 2)
@@ -18,5 +18,5 @@ ylabel('Net calcification rate G [mg/g/month]');
 legend(noms, 'Location', 'southwest');
 grid on;
 
-%% Export du graphique en png
+%%Graph export as a .png
 exportgraphics(gcf, 'projections.png', 'Resolution', 300);
