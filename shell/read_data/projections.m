@@ -19,5 +19,4 @@ legend(noms, 'Location', 'southwest');
 grid on;
 
 %% Export du graphique en png
-
 exportgraphics(gcf, 'projections.png', 'Resolution', 300);
