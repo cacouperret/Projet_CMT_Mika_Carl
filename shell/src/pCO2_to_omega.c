@@ -1,11 +1,11 @@
 /*
- * pco2_to_omega_ar.c
+ * pco2_to_omega.c
  * Systeme des carbonates : pCO2 -> [CO3^2-] -> Omega_aragonite
  * Unites : mol/kg pour les concentrations, atm pour la pCO2.
  */
 
 #include <math.h>
-#include "pCO2_to_omega_ar.h"
+#include "pCO2_to_omega.h"
 
 carb_params carb_default_params(void)
 {

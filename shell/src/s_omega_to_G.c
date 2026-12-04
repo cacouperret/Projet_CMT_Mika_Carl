@@ -2,10 +2,10 @@
 #include <string.h>
 #include <stdlib.h>
 
-#define N  36   /* nombre max de lignes (dates)      */
-#define NS 5    /* nombre de scenarios SSP1 ... SSP5 */
+#define N  36   /* line number (years)      */
+#define NS 5    /* scenarios number (SSP1 ... SSP5) */
 
-/* G = a*omega + b */
+/* Calcification rate formula */
 double G_from_omega(double a, double b, double omega)
 {
     return a * omega + b;
@@ -21,7 +21,7 @@ int main(void)
     char line[512];
     int i, s, n = 0;
 
-    /* 1. Lire a et b depuis s_ab.csv (ecrit par s_dataset_to_sb.m) */
+    /* 1. Read a and b from .csv file */
     FILE *fsab = fopen("s_ab.csv", "r");
     if (fsab == NULL) {
         printf("Erreur : impossible d'ouvrir s_ab.csv\n");

@@ -1,5 +1,5 @@
-#ifndef PCO2_TO_OMEGA_AR_H
-#define PCO2_TO_OMEGA_AR_H
+#ifndef PCO2_TO_OMEGA_H
+#define PCO2_TO_OMEGA_H
 
 #ifdef __cplusplus
 extern "C" {
@@ -40,4 +40,4 @@ void carb_batch(const carb_params *p, const double *pco2_atm, int n,
 }
 #endif
 
-#endif /* PCO2_TO_OMEGA_AR_H */
+#endif /* PCO2_TO_OMEGA_H */
