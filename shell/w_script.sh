@@ -1,5 +1,5 @@
 #!/bin/bash
-# Pipeline : code_SSP.m -> main.c -> w_omega_to_G.c -> projections_advanced.m
+# Pipeline : code_SSP.m -> main.c -> w_omega_to_G.c -> projections.m
 # Usage : chmod +x script.sh && ./script.sh
 set -e
 set -o pipefail
@@ -14,7 +14,7 @@ mkdir -p "$OUT"
 for f in data/SSP1-1.9_2015-2100.csv data/SSP2-4.5_2015-2100.csv \
          data/SSP3-7.0_2015-2100.csv data/SSP4-3.4_2015-2100.csv \
          data/SSP5-8.5_2015-2100.csv read_data/code_SSP.m \
-         read_data/projections_advanced.m src/main.c \
+         read_data/projections.m src/main.c \
          src/w_omega_to_G.c src/pCO2_to_omega_ar.c src/pCO2_to_omega_ar.h; do
     [ -f "$ROOT/$f" ] || { echo "ERREUR : fichier introuvable : $f" >&2; exit 1; }
 done
@@ -37,7 +37,7 @@ echo "[2/4] C : main (pCO2s.csv -> omegas.csv)"
 echo "[3/4] C : w_omega_to_G (omegas.csv -> Gs.csv)"
 ./w_omega_to_G
 
-echo "[4/4] MATLAB : projections_advanced (Gs.csv -> graphe)"
-"$MATLAB" -r "addpath('$ROOT/read_data'); projections_advanced"
+echo "[4/4] MATLAB : projections (Gs.csv -> graphe)"
+"$MATLAB" -r "addpath('$ROOT/read_data'); projections"
 
 echo "Termine. Fichiers intermediaires dans : $OUT/"
