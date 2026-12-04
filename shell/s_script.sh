@@ -14,7 +14,7 @@ mkdir -p "$OUT"
 for f in data/SSP1-1.9_2015-2100.csv data/SSP2-4.5_2015-2100.csv \
          data/SSP3-7.0_2015-2100.csv data/SSP4-3.4_2015-2100.csv \
          data/SSP5-8.5_2015-2100.csv data/dataset.csv \
-         read_data/Summervibes_ab_from_dataset.m read_data/code_SSP.m \
+         read_data/s_ab_from_dataset.m read_data/code_SSP.m \
          read_data/projections.m src/main.c \
          src/s_omega_to_G.c src/pCO2_to_omega_ar.c src/pCO2_to_omega_ar.h; do
     [ -f "$ROOT/$f" ] || { echo "ERREUR : fichier introuvable : $f" >&2; exit 1; }
@@ -35,13 +35,14 @@ echo "[1/5] MATLAB : code_SSP -> pCO2s.csv"
 echo "[2/5] C : main (pCO2s.csv -> omegas.csv)"
 ./main
 
-echo "[3/5] MATLAB : Summervibes (dataset.csv -> s_ab.csv)"
-"$MATLAB" -batch "addpath('$ROOT/read_data'); Summervibes_ab_from_dataset"
+echo "[3/5] MATLAB : s_ab_from_dataset (dataset.csv -> s_ab.csv)"
+"$MATLAB" -batch "addpath('$ROOT/read_data'); s_ab_from_dataset"
 
 echo "[4/5] C : s_omega_to_G (omegas.csv + s_ab.csv -> Gs.csv)"
 ./s_omega_to_G
 
-echo "[5/5] MATLAB : projections (Gs.csv -> graphe)"
-"$MATLAB" -r "addpath('$ROOT/read_data'); projections_advanced; waitfor(gcf)"
+echo "[5/5] MATLAB : projections (Gs.csv -> projections.png)"
+"$MATLAB" -batch "addpath('$ROOT/read_data'); projections"
 
 echo "Termine. Fichiers intermediaires dans : $OUT/"
+xdg-open "$OUT/projections.png" 2>/dev/null || true

@@ -13,8 +13,9 @@ for k = 1:size(G, 2)
 end
 hold off;
 
-xlabel('Annee');
-ylabel('Calcification G');
-title('Calcification selon les scenarios SSP');
+xlabel('Années');
+ylabel('Net calcification rate G [mg/g/month]');
 legend(noms, 'Location', 'best');
 grid on;
+
+exportgraphics(gcf, 'projections.png', 'Resolution', 300);

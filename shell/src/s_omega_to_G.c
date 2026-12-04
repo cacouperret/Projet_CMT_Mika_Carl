@@ -5,11 +5,6 @@
 #define N  36   /* nombre max de lignes (dates)      */
 #define NS 5    /* nombre de scenarios SSP1 ... SSP5 */
 
-/* Parametres de la loi de calcification G = a*omega + b.
- * ATTENTION : valeurs PAR DEFAUT a remplacer par celles de votre source. */
-#define PARAM_A 17.00
-#define PARAM_B -68.34
-
 /* Step 1 : G = a*omega + b */
 double G_from_omega(double a, double b, double omega)
 {
@@ -18,12 +13,27 @@ double G_from_omega(double a, double b, double omega)
 
 int main(void)
 {
-    char   dates[N][32];    /* colonne 1 : dates (texte)        */
-    double omega[NS][N];    /* omega[s][i] : scenario s, ligne i */
-    double G    [NS][N];    /* resultat : calcification          */
+    char   dates[N][32];
+    double omega[NS][N];
+    double G    [NS][N];
+    double a, b;
 
     char line[512];
     int i, s, n = 0;
+
+    /* 0. Lire a et b depuis s_ab.csv (ecrit par Summervibes_ab_from_dataset.m) */
+    FILE *fsab = fopen("s_ab.csv", "r");
+    if (fsab == NULL) {
+        printf("Erreur : impossible d'ouvrir s_ab.csv\n");
+        return 1;
+    }
+    if (fscanf(fsab, "%lf,%lf", &a, &b) != 2) {
+        printf("Erreur : s_ab.csv mal forme (attendu : a,b)\n");
+        fclose(fsab);
+        return 1;
+    }
+    fclose(fsab);
+    printf("Parametres lus : a = %.4f, b = %.4f\n", a, b);
 
     /* 1. Lire omegas.csv : colonne 1 = date, colonnes 2-6 = Omega_ar */
     FILE *fin = fopen("omegas.csv", "r");
@@ -55,7 +65,7 @@ int main(void)
     /* 2. Calculer G pour chaque scenario */
     for (s = 0; s < NS; s++)
         for (i = 0; i < n; i++)
-            G[s][i] = G_from_omega(PARAM_A, PARAM_B, omega[s][i]);
+            G[s][i] = G_from_omega(a, b, omega[s][i]);
 
     /* 3. Ecrire Gs.csv : n lignes x 6 colonnes, sans en-tete */
     FILE *fout = fopen("Gs.csv", "w");
