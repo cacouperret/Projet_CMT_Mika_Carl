@@ -37,7 +37,7 @@ int main(void)
             vals[s] = strtod(tok, &end);
             if (end == tok) break;               
         }
-        if (s < NS) continue;                    /* ligne incomplete ou en-tete : on saute */
+        if (s < NS) continue;                    
 
         for (s = 0; s < NS; s++)
             pco2[s][n] = vals[s] / 1.0e6;        /* ppm -> atm */
@@ -45,14 +45,14 @@ int main(void)
     }
     fclose(fin);
 
-    /* 2. Calculer Omega, un scenario (une colonne) a la fois */
+    /* 2. Calculate Omega: one scenario (= one column) at a time */
     for (s = 0; s < NS; s++)
         carb_batch(&p, pco2[s], n, co3[s], omega[s]);
 
-    /* 3. Ecrire omegas.csv : n lignes x 6 colonnes, sans en-tete */
+    /* 3. Write omegas.csv: n rows x 6 columns */
     FILE *fout = fopen("omegas.csv", "w");
     if (fout == NULL) {
-        printf("Erreur : impossible de creer omegas.csv\n");
+        printf("Error : unable to create omegas.csv\n");
         return 1;
     }
     for (i = 0; i < n; i++) {
@@ -63,6 +63,6 @@ int main(void)
     }
     fclose(fout);
 
-    printf("%d lignes x %d colonnes ecrites dans omegas.csv\n", n, NS + 1);
+    printf("%d lines x %d columns write in omegas.csv\n", n, NS + 1);
     return 0;
 }
