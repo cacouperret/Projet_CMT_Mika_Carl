@@ -31,7 +31,6 @@ Operating system : Linux - Ubuntu 20.04.6 LTS (Focal Fossa)
 Programs :
 - Matlab R2021b
 - C
-- sinon rien besoin de particulier je crois 
 
 ### Build
 
@@ -39,10 +38,13 @@ C programs are compiled using "gcc". Everything is automated by the script "shel
 
 ### Execute
 
-Simply run this line in a new terminal in s_script.sh or w_scripte.sh:
+Simply run this line in a new terminal in s_script.sh or w_script.sh:
 
-Summer: chmod +x s_script.sh && ./s_script.sh
-Winter: chmod +x w_script.sh && ./w_script.sh
+Summer scenario : 
+chmod +x s_script.sh && ./s_script.sh
+
+Winter scenario: 
+chmod +x w_script.sh && ./w_script.sh
 
 ## Contributors
 
