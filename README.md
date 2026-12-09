@@ -37,8 +37,10 @@ C programs are compiled using "gcc". Everything is automated by the script "shel
 
 ### Execute
 
-Simply run this line in a new terminal in s_script.sh or w_scripte.sh: 
-"blabla"
+Simply run this line in a new terminal in s_script.sh or w_scripte.sh:
+
+Summer: chmod +x s_script.sh && ./s_script.sh
+Winter: chmod +x w_script.sh && ./w_script.sh
 
 ## Contributors
 
