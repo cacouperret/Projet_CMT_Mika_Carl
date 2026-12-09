@@ -29,4 +29,4 @@ hold off;
 xlabel('Omega_{arag}');
 ylabel('Net CaCO_3 Calcification Rate (mg/g/month)');
 title(sprintf('Winter, november-mars 2011 (a = %.2f, b = %.2f)', a, b));
-legend({'replicats', 'moyenne \pm SEM par site', 'fit robuste'}, 'Location', 'southeast');
+legend({'replicates', 'mean \pm SEM per site', 'robust fit'}, 'Location', 'southeast');
