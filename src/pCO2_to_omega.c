@@ -20,18 +20,20 @@ carb_params carb_default_params(void)
     return p;
 }
 
-/* Alkalinity balance: f(H) = HCO3 + 2 CO3 + B(OH)4 + OH - H - TA  (C = [CO2*]) */
+
 static double f_H(const carb_params *p, double C, double H)
-{
+{      
+    /* Alkalinity balance: f(H) = HCO3 + 2 CO3 + B(OH)4 + OH - H - TA  (C = [CO2*]) */
     return p->K1 * C / H
          + 2.0 * p->K1 * p->K2 * C / (H * H)
          + p->KBp * p->BT / (p->KBp + H)
          + p->Kw / H - H - p->TA;
 }
 
-/* f'(H) */
+
 static double fp_H(const carb_params *p, double C, double H)
-{
+{   
+    /* f'(H) */
     return -p->K1 * C / (H * H)
          - 4.0 * p->K1 * p->K2 * C / (H * H * H)
          - p->KBp * p->BT / ((p->KBp + H) * (p->KBp + H))
