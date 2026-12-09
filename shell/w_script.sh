@@ -41,5 +41,5 @@ echo "[4/5] C : w_omega_to_G (omegas.csv + w_ab.csv -> Gs.csv)"
 echo "[5/5] MATLAB : projections (Gs.csv -> projections.png)"
 "$MATLAB" -batch "addpath('$ROOT/read_data'); projections"
 
-echo "Done. Intermediate files in : $OUT/"
-xdg-open "$OUT/projections.png" 2>/dev/null || true
+echo "Done. Intermediate files in : $results/"
+xdg-open "$results/projections.png" 2>/dev/null || true
