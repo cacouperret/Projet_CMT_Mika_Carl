@@ -2,7 +2,7 @@
 
 ## Project Description
 
-Our project provides a graphical representation of the impact of CO2 concentration (pCO2) on calcification rates (G) of a specific coral species based on the five SSP scenarios up to 2050. This illustrates the degradation of corals according to the specific SSP trajectory being followed.
+Our project provides a graphical representation of the impact of CO2 concentration (pCO2) on calcification rates (G) of a specific coral species (Astroides calycularis) based on the five SSP scenarios up to 2050. This illustrates the degradation of corals according to the specific SSP trajectory being followed.
   
 ### Input files
 
