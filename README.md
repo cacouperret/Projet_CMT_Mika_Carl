@@ -2,8 +2,6 @@
 
 ## Project Description
 
-Describe the purpose of the program.
-
 Our project provides a graphical representation of the impact of pCO2, based on the five major SSP scenarios, on calcification rates. thereby illustrating the degradation of corals according to the specific SSP trajectory being followed.
   
 
@@ -35,13 +33,9 @@ Describe the operating system, programs (MATLAB/Python/C), version numbers, and 
 
 ### Build
 
-Describe how the C program should be compiled (using gcc or mex). The executable or shared object file can be placed in the "bin/" directory.
-
 C programs are compiled using "gcc". Everything is automated by the script "shell/s_script.sh" for summer-related plots and "shell/w_script.sh" for winter-related plots.
 
 ### Execute
-
-Describe how the program should be executed. Ideally, it will be automated to one line of code in a terminal running Bash (e.g., `matlab -batch src/myscript`), with the outputs generated to "results/".
 
 Simply run this line in a new terminal in s_script.sh or w_scripte.sh: 
 "blabla"
