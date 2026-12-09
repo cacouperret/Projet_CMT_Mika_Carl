@@ -66,6 +66,8 @@ Dataset used for linear regression :
 
 [Prada et al.] (2024): [Seawater carbonate chemistry and mortality and net calcification rates of Mediterranean scleractinian corals] [dataset]. PANGAEA, https://doi.org/10.1594/PANGAEA.972144
 
+Dataset used for projection :
+
 [Meinshausen et al.] (2020): [The shared socio-economic pathway (SSP) greenhouse gas concentrations and their extensions to 2500] [dataset]. University of Melbourne, https://greenhousegases.science.unimelb.edu.au
 
 ### Code
