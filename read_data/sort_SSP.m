@@ -19,4 +19,4 @@ end
 
 %% Creation of a .csv file for the .c file (no header)
 writematrix(M, 'pCO2s.csv');
-fprintf('Matrice %dx%d ecrite dans pCO2s.csv\n', size(M,1), size(M,2));
+fprintf('Matrice %dx%d written in pCO2s.csv\n', size(M,1), size(M,2));
