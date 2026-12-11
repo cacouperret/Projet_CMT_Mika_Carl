@@ -79,7 +79,8 @@ https://github.com/mvdh7/PyCO2SYS/tree/main/PyCO2SYS/solve
 
 The LLM Claude helped us in many ways, by :
 - debugging and simplifying existing code
-- answering questions about problems
+- answering questions about comprehension problems
 - offering alternative methods of solving a problem
+- writing a base for the shell programs 
 
-However, it has not explicitly written large chunks of code or functions by itself
+However, it has not explicitly written large chunks of code (except for the shell part)or functions by itself.
