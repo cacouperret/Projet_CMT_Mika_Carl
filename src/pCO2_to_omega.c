@@ -23,7 +23,7 @@ carb_params carb_default_params(void)
 
 static double f_H(const carb_params *p, double C, double H)
 {      
-    /* Alkalinity balance: f(H) = HCO3 + 2 CO3 + B(OH)4 + OH - H - TA  (C = [CO2*]) */
+    /* Alkalinity balance: f(H) = HCO3 + 2CO3 + B(OH)4 + OH - H - TA  (C = [CO2*]) */
     return p->K1 * C / H
          + 2.0 * p->K1 * p->K2 * C / (H * H)
          + p->KBp * p->BT / (p->KBp + H)
