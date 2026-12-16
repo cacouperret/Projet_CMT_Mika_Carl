@@ -48,6 +48,7 @@ double pco2_to_omega(const carb_params *p, double pco2_atm)
     for (int i = 0; i < MAX_ITER; i++) {  /* Newton's method on f(H) = 0 */
         double dH = f_H(p, C, H) / fp_H(p, C, H);
         H = (H - dH > 0.0) ? H - dH : H / 10.0;
+        /*Stop: |ΔH| < TOL · H(n+1) (convergence) or MAX_ITER reached.*/
         if (fabs(dH) < TOL * H) break;
     }
 
