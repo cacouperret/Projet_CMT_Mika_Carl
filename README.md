@@ -47,9 +47,10 @@ cd bin
 
 Now, depending on the desired scenario, execute one of the line.
 
-Summer scenario : 
+Summer scenario :
+```basch
 chmod +x s_script.sh && ./s_script.sh
-
+```
 Winter scenario: 
 chmod +x w_script.sh && ./w_script.sh
 
