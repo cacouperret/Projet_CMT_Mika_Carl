@@ -52,7 +52,9 @@ Summer scenario :
 chmod +x s_script.sh && ./s_script.sh
 ```
 Winter scenario: 
+```basch
 chmod +x w_script.sh && ./w_script.sh
+```
 
 Execution should take about 35 seconds.
 
