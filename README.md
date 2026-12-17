@@ -42,9 +42,9 @@ C programs are compiled using "gcc". Everything is automated by the script "bin/
 
 You first have to make sure that you are in the right directory.
 For that, copy/paste the following line in a new terminal and press enter :
-
+```basch
 cd bin
-
+```
 Now, depending on the desired scenario, execute one of the line.
 
 Summer scenario :
