@@ -14,7 +14,7 @@ The output of our program consists of two graphs "projections.png", showing the 
 
 ### Report
 
-Templates for .tex and .odt formats are provided in "docs/". The formatting can be changed, but the sections should remain the same. The final report should be placed in "docs/" as "report.pdf".
+Templates for .tex and .odt formats are provided in `docs/`. The formatting can be changed, but the sections should remain the same. The final report should be placed in `docs/` as `report.pdf`.
 
 ## Running the program
 
@@ -36,7 +36,7 @@ External packages
 
 ### Build
 
-C programs are compiled using "gcc". Everything is automated by the script "bin/s_script.sh" for summer-related plots and "shell/w_script.sh" for winter-related plots.
+C programs are compiled using "gcc". Everything is automated by the script `bin/s_script.sh` for summer-related plots and `shell/w_script.sh` for winter-related plots.
 
 ### Execute
 
