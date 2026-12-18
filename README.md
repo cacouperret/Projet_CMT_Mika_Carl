@@ -19,7 +19,7 @@ The output of our program consists of:
 
 ### Report
 
-Templates for .tex and .odt formats are provided in `docs/`. The formatting can be changed, but the sections should remain the same. The final report should be placed in `docs/` as `report.pdf`.
+Report can be found in the `docs` folder under the name "report.pdf".
 
 ## Running the program
 
