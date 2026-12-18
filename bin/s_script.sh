@@ -23,7 +23,7 @@ echo "[0/5] Compilation of C programs"
 gcc -Wall -O2 -o "$BIN/main" "$ROOT/src/main.c" "$ROOT/src/pCO2_to_omega.c" -lm
 gcc -Wall -O2 -o "$BIN/s_omega_to_G" "$ROOT/src/s_omega_to_G.c"
 
-# Read and write .csv files in current folder -> work in $RESULTS
+# Read and write .csv files in current folder -> work in $RESULTS and $BIN
 cp "$ROOT"/data/SSP*.csv "$ROOT"/data/dataset.csv "$RESULTS"/
 cd "$RESULTS"
 

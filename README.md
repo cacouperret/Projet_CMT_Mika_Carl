@@ -10,7 +10,12 @@ Our input data consist of five SSP scenarios from 2015 to 2100 and one experimen
 
 ### Output files
 
-The output of our program consists of two graphs "projections.png", showing the decline in calcification rate from 2015 to 2050 under different SSP scenarios. One is a summer scenario with relatively high temperatures and the other one is a winter scenario with relatively low temperatures.
+The output of our program consists of:
+- A "pCO2s.csv" representing a 36x6 matrix. The first column describes the 2015-2050 year span. The five remaining describe the yearly pCO2 values for each SSP scenario.
+- A "omegas.csv" representing a 36x6 matrix. The first column describes the 2015-2050 year span. The five remaining describe the yearly omega_aragonite values for each SSP scenario.
+- A "s_ab.csv" and a "w_ab.csv", both representing a value pair. They contain the parameters a and b for the experimental linear regression obtained, respectively for the summer and the winter scenarios
+- Two "Gs.csv", representing a 36x6 matrix. The first column describes the 2015-2050 year span. The five remaining describe the yearly G values for each SSP scenario.
+- Two graphs "projections.png", showing the decline in calcification rate from 2015 to 2050 under the five different SSP scenarios. One is a summer scenario with relatively high temperatures and the other one is a winter scenario with relatively low temperatures.
 
 ### Report
 
@@ -56,7 +61,7 @@ Winter scenario:
 chmod +x w_script.sh && ./w_script.sh
 ```
 
-Execution should take about 35 seconds.
+Execution should take about 30 seconds.
 
 ## Contributors
 
@@ -86,4 +91,4 @@ The LLM Claude helped us in many ways, by :
 - offering alternative methods of solving a problem
 - writing a base for the shell programs 
 
-However, it has not explicitly written large chunks of code (except for the shell part)or functions by itself.
+However, it has not explicitly written large chunks of code (except for the shell part) or functions by itself.
