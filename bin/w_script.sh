@@ -36,13 +36,13 @@ $BIN/main
 echo "[3/5] MATLAB : w_dataset_to_ab (dataset.csv -> w_ab.csv)"
 "$MATLAB" -batch "addpath('$ROOT/read_data'); w_dataset_to_ab"
 
+rm -f "$RESULTS"/SSP*.csv "$RESULTS"/dataset.csv # removal of data files in "results"
+
 echo "[4/5] C : w_omega_to_G (omegas.csv + w_ab.csv -> Gs.csv)"
 $BIN/w_omega_to_G
 
 echo "[5/5] MATLAB : projections (Gs.csv -> projections.png)"
 "$MATLAB" -batch "addpath('$ROOT/read_data'); projections"
-
-rm -f "$RESULTS"/SSP*.csv "$RESULTS"/dataset.csv # removal of data files in "results"
 
 echo "Done. Intermediate files in : $RESULTS/"
 xdg-open "$RESULTS/projections.png" 2>/dev/null || true

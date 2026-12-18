@@ -23,7 +23,7 @@ echo "[0/5] Compilation of C programs"
 gcc -Wall -O2 -o "$BIN/main" "$ROOT/src/main.c" "$ROOT/src/pCO2_to_omega.c" -lm
 gcc -Wall -O2 -o "$BIN/s_omega_to_G" "$ROOT/src/s_omega_to_G.c"
 
-# Read and write .csv files in current folder -> work in $RESULTS and $BIN
+# Read and write .csv files in current folder -> work in $RESULTS
 cp "$ROOT"/data/SSP*.csv "$ROOT"/data/dataset.csv "$RESULTS"/
 cd "$RESULTS"
 
@@ -35,6 +35,8 @@ $BIN/main
 
 echo "[3/5] MATLAB : s_dataset_to_ab (dataset.csv -> s_ab.csv)"
 "$MATLAB" -batch "addpath('$ROOT/read_data'); s_dataset_to_ab"
+
+rm -f "$RESULTS"/SSP*.csv "$RESULTS"/dataset.csv # removal of data files in "results"
 
 echo "[4/5] C : s_omega_to_G (omegas.csv + s_ab.csv -> Gs.csv)"
 $BIN/s_omega_to_G
